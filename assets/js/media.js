@@ -10,12 +10,12 @@ const TRIADE_VIDEOS = [
   },
   {
     id: "_-xJcaGdVTg",
-    title: "Sessão ao Vivo #02 (Título provisório)",
+    title: "Come Together",
     subtitle: "Banda Tríade • YouTube",
   },
   {
     id: "MCpE7WP81sI",
-    title: "Sessão ao Vivo #03 (Título provisório)",
+    title: "While My Guitar Gently Weeps",
     subtitle: "Banda Tríade • YouTube",
   },
   {
