@@ -524,14 +524,15 @@ button,
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+  max-width: 100%;
   padding: 0.4rem 0.85rem;
   border-radius: var(--radius-pill);
   background-color: rgba(15, 17, 23, 0.72);
   border: 1px solid var(--border-strong);
   backdrop-filter: blur(8px);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
+  font-size: clamp(0.65rem, 2.5vw, 0.72rem);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-primary);
   margin-bottom: 1.25rem;
@@ -550,7 +551,7 @@ button,
 .hero-title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(3.85rem, 13.5vw, 9.25rem);
+  font-size: clamp(3.15rem, 13.5vw, 9.25rem);
   line-height: 0.88;
   letter-spacing: -0.045em;
   text-transform: uppercase;
@@ -680,12 +681,18 @@ button,
    ========================================================================== */
 
 .about-grid {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: clamp(2.5rem, 5vw, 5rem);
+}
+
+.about-grid > * {
+  min-width: 0;
 }
 
 @media (min-width: 900px) {
   .about-grid {
+    display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     align-items: start;
   }
@@ -714,7 +721,7 @@ button,
 
 .timeline-item {
   display: grid;
-  grid-template-columns: 4.75rem 1fr;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
   gap: 1rem;
   padding-block: 1.15rem;
   border-bottom: 1px solid var(--border-subtle);
@@ -781,7 +788,7 @@ button,
 
 .members-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
 }
 
@@ -985,12 +992,18 @@ button,
 
 /* YouTube Theater Layout */
 .video-theater {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 1.5rem;
+}
+
+.video-theater > * {
+  min-width: 0;
 }
 
 @media (min-width: 1024px) {
   .video-theater {
+    display: grid;
     grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
     align-items: start;
   }
@@ -1235,7 +1248,7 @@ button,
 /* Photos Bento Grid (15 photos, math-verified zero orphans on 2 & 4 cols) */
 .photos-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.9rem;
 }
 
@@ -1424,9 +1437,13 @@ button,
    ========================================================================== */
 
 .contact-box {
-  display: grid;
-  gap: 2.5rem;
-  padding: clamp(2rem, 4.5vw, 3.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 4vw, 2.5rem);
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  padding: clamp(1.25rem, 4.5vw, 3.75rem);
   border-radius: var(--radius-lg);
   background:
     radial-gradient(circle at 90% 10%, rgba(250, 163, 0, 0.12), transparent 48%),
@@ -1434,8 +1451,14 @@ button,
   border: 1px solid var(--border-subtle);
 }
 
+.contact-box > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
 @media (min-width: 900px) {
   .contact-box {
+    display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     align-items: center;
   }
@@ -1445,21 +1468,26 @@ button,
   margin-top: 1rem;
   max-width: 44ch;
   color: var(--text-secondary);
-  font-size: 1.02rem;
+  font-size: clamp(0.95rem, 1.4vw, 1.02rem);
 }
 
 .contact-cards {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  min-width: 0;
+  width: 100%;
 }
 
 .contact-card {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1.1rem 1.25rem;
+  gap: 0.75rem 1rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.95rem 1rem;
   border-radius: var(--radius-md);
   background-color: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-subtle);
@@ -1469,12 +1497,19 @@ button,
     transform 150ms var(--ease-out);
 }
 
+@media (min-width: 540px) {
+  .contact-card {
+    flex-wrap: nowrap;
+    padding: 1.1rem 1.25rem;
+  }
+}
+
 .contact-card-main {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.85rem;
   min-width: 0;
-  flex: 1;
+  flex: 1 1 12rem;
 }
 
 .contact-card-main > span:last-child {
@@ -1485,8 +1520,8 @@ button,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: var(--radius-sm);
   background-color: var(--accent-soft);
   color: var(--accent);
@@ -1505,10 +1540,9 @@ button,
 .contact-card-value {
   display: block;
   font-weight: 600;
-  font-size: 0.98rem;
+  font-size: clamp(0.88rem, 3.2vw, 0.98rem);
   color: var(--text-primary);
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .contact-card-actions {
@@ -1516,6 +1550,7 @@ button,
   align-items: center;
   gap: 0.5rem;
   flex-shrink: 0;
+  margin-left: auto;
 }
 
 a.contact-card:active {
