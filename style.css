@@ -16,74 +16,39 @@
 
 body {
   background-color: var(--color-black);
-  color: var(--color-white);
 }
 
-header {
-  display: flex;
-  justify-content: flex-end;
+.menu {
+  top: 70px;
 }
 
-.menu-button {
-  position: fixed;
+.menu-items {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  width: 30px;
-  height: 24px;
-  cursor: pointer;
-  padding: 16px;
 }
 
-.menu-button div {
-  height: 4px;
-  background: var(--color-primary);
-  border-radius: 2px;
-  position: relative;
-}
-
-.nav-menu {
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  background-color: var(--color-black);
-  position: fixed;
-  z-index: 999999;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.close-button {
-  margin: 16px;
-  align-self: flex-end;
-  background: none;
+.btn-menu {
+  position: absolute;
+  background-color: transparent;
   border: none;
-  font-size: 32px;
   cursor: pointer;
-  color: var(--color-primary);
-  -webkit-text-stroke: 1px var(--color-black);
-  text-shadow: 2px 2px 0px var(--color-secondary);
-  margin-bottom: 16px;
+  top: 0;
+  right: 0;
 }
 
-.nav-menu img {
-  width: 10rem;
-  margin-bottom: 1.5rem;
+.menu-icon {
+  width: 64px;
+  height: 64px;
+  stroke: var(--color-primary);
+  fill: var(--color-primary);
 }
 
-.nav-menu a {
+.nav-link {
   text-decoration: none;
-  font-size: 2rem;
-  margin-bottom: 1rem;
-}
-
-.nav-menu a:hover {
-  font-size: 2.5rem;
-}
-
-.nav-menu.active {
-  display: flex;
+  color: var(--color-primary);
+  text-shadow: 0px 3px 0px var(--color-secondary);
+  font-size: 2.3rem;
+  -webkit-text-stroke: 1px var(--color-black);
 }
 
 .main {
@@ -93,27 +58,12 @@ header {
   height: 100vh;
 }
 
-.main h1 {
-  position: absolute;
-  top: 80%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 6rem;
+.txt-white {
+  color: var(--color-white);
 }
 
-.container {
-  margin: 2rem 2rem;
-}
-
-.text-styled {
-  font-weight: bold;
-  color: var(--color-primary);
-  -webkit-text-stroke: 1px var(--color-black);
-  text-shadow: 2px 2px 0px var(--color-secondary);
-}
-
-.text-justified {
-  text-align: justify;
+.txt-black {
+  color: var(--color-black);
 }
 
 .text-third {
@@ -121,135 +71,178 @@ header {
 }
 
 .title {
+  color: var(--color-white);
   font-size: 3rem;
+  margin-top: 1rem;
   margin-bottom: 1rem;
+}
+
+.styled-title {
+  color: var(--color-primary);
+  text-shadow: 0px 4px 0px var(--color-secondary);
+  -webkit-text-stroke: 1px var(--color-black);
+}
+
+.text-6 {
+  font-size: 6rem;
+}
+
+.text-4 {
+  font-size: 4rem;
+}
+
+.text-2 {
+  font-size: 2rem;
+}
+
+.text-center {
   text-align: center;
 }
 
-#about p {
-  margin-bottom: 2rem;
+.text-bottom {
+  position: relative;
+  top: 70%;
 }
 
-.card-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
+.text-justified {
+  text-align: justify;
 }
 
-.member-card {
+.container {
+  margin: 1rem 2rem;
+}
+
+.mt-1 {
+  margin-top: 1rem;
+}
+
+.mb-1 {
+  margin-bottom: 1rem;
+}
+
+.mw-1 {
+  margin-right: 1rem;
+  margin-left: 1rem;
+}
+
+.card {
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 1rem;
+  width: 80vw;
+  height: 80vh;
+  background-size: cover;
+  background-position: center;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  color: white;
+  text-align: center;
   position: relative;
 }
 
-.member-img {
-  width: 100%;
+.rounded {
+  border-radius: 0.25rem;
 }
 
-.member-info {
+.card-content {
   position: absolute;
-  text-align: center;
+  background-color: rgba(94, 116, 127, 0.5);
   bottom: 0;
   width: 100%;
-  background-color: rgba(94, 116, 127, 0.5);
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
 }
 
-.social-media {
-  display: flex;
-  justify-content: center;
-  gap: 3rem;
-  padding: 1rem;
+.card-hemilio {
+  background-image: url(assets/img/hemilio.jpg); /* Replace 'your-image.jpg' with the path to your image */
 }
 
-.social-media img {
+.card-marco {
+  background-image: url(assets/img/marco.jpg); /* Replace 'your-image.jpg' with the path to your image */
+}
+
+.card-lucas {
+  background-image: url(assets/img/lucas.jpg); /* Replace 'your-image.jpg' with the path to your image */
+}
+
+.card svg {
   width: 2rem;
+  height: 2rem;
 }
 
-.media-wrapper {
+.media-container {
   display: flex;
-  flex-direction: column;
-  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
-#btn-toggle-media {
-  position: fixed;
-  bottom: 16px;
-  right: 16px;
-  width: 7rem;
-  height: 3rem;
-  background-color: var(--color-primary);
-  color: var(--color-black);
-  font-size: 1.5rem;
+.media-container img {
+  width: 70%;
+  height: 40vh;
+  margin-bottom: 1rem;
+}
+
+.carousel {
+  width: 90vw;
+  position: relative;
+  margin: 0px auto;
+}
+
+.carousel > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: 500ms opacity ease-in-out;
+  transition-delay: 200ms;
+}
+
+.slide > img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.slide[data-active] {
+  opacity: 1;
+  z-index: 1;
+  transition-delay: 0ms;
+}
+
+.carousel-button {
+  position: absolute;
+  z-index: 2;
+  background: none;
   border: none;
-  border-radius: 0.5rem;
+  font-size: 4rem;
+  bottom: 100px;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.5);
   cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-  z-index: 1000;
-  transition: background 0.3s ease;
+  padding: 0 0.5rem;
+  background-color: rgba(0, 0, 0, 0.1);
 }
 
-#btn-toggle-media:hover {
-  font-size: 1.8rem;
+.carousel-button:hover,
+.carousel-button:focus {
+  color: white;
+  background-color: rgba(0, 0, 0, 0.2);
 }
 
-@media (min-width: 992px) {
-  .header {
-    justify-content: flex-end;
-  }
+.carousel-button:focus {
+  outline: 1px solid black;
+}
 
-  .main {
-    background-image: url(./assets/img/main-desktop.jpg);
-    background-size: cover;
-    width: 100vw;
-    height: 100vh;
-  }
+.carousel-button.prev {
+  left: 1rem;
+}
 
-  /* MEMBERS */
-  .card-wrapper {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-  }
-
-  .member-card {
-    width: 23vw;
-    position: relative;
-  }
-
-  .member-img {
-    width: 23vw;
-  }
-
-  .member-info {
-    position: absolute;
-    text-align: center;
-    bottom: 0;
-    width: 100%;
-    background-color: rgba(94, 116, 127, 0.5);
-  }
-
-  .member-info h2 {
-    font-size: 3rem;
-  }
-
-  .member-info p {
-    font-size: 2rem;
-  }
-
-  .social-media {
-    display: flex;
-    justify-content: center;
-    gap: 3rem;
-    padding: 1rem;
-  }
-
-  .social-media img {
-    width: 3rem;
-  }
-
-  .container {
-    margin: 1rem 8rem;
-  }
-
-  #about p {
-    margin-bottom: 1rem;
-  }
+.carousel-button.next {
+  right: 1rem;
 }

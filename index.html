@@ -1,41 +1,688 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="./assets/img/logo.png"
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07080b" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Banda Tríade — Power trio de Classic Rock e Rock Nacional ao vivo desde 2019. Releituras, medleys e shows para festivais, bares e eventos."
     />
-    <link rel="stylesheet" href="style.css" />
-    <title>Banda Tríade</title>
+    <title>Banda Tríade — Classic Rock &amp; Rock Nacional ao Vivo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="style2.css" />
   </head>
 
   <body>
-    <section class="main">
-      <header>
-        <div class="menu-button" onclick="toggleMenu()">
-          <div></div>
-          <div></div>
-          <div></div>
-        </div>
+    <div class="noise-overlay" aria-hidden="true"></div>
 
-        <nav class="nav-menu" id="nav-menu">
-          <button class="close-button" onclick="toggleMenu()">X</button>
-          <img src="./assets/img/logo.png" alt="" />
-          <a class="text-styled" href="/index.html">Início</a>
-          <a class="text-styled" href="/about.html">Sobre</a>
-          <a class="text-styled" href="/members.html">Integrantes</a>
-          <a class="text-styled" href="/media.html">Mídia</a>
-          <a class="text-styled" href="/contact.html">Contato</a>
+    <!-- Header -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand-mark" href="#inicio" aria-label="Banda Tríade — Voltar ao início">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>TRÍADE</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Navegação principal">
+          <a class="nav-link" href="#inicio" data-nav-section="inicio" aria-current="true">Início</a>
+          <a class="nav-link" href="#sobre" data-nav-section="sobre">Sobre</a>
+          <a class="nav-link" href="#integrantes" data-nav-section="integrantes">Integrantes</a>
+          <a class="nav-link" href="#midia" data-nav-section="midia">Mídia</a>
+          <a class="nav-link" href="#contato" data-nav-section="contato">Contato</a>
         </nav>
-      </header>
-      <h1 class="text-styled">Tríade</h1>
-    </section>
+
+        <div class="header-actions">
+          <a class="btn btn-primary btn-sm header-cta" href="#contato">Contratar Show</a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+    <aside
+      class="mobile-drawer"
+      id="mobile-drawer"
+      aria-label="Menu de navegação"
+      aria-hidden="true"
+    >
+      <div class="drawer-top">
+        <span class="brand-mark">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>TRÍADE</span>
+        </span>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Fechar menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="drawer-links" aria-label="Navegação mobile">
+        <a class="drawer-link" href="#inicio" data-drawer-link>Início <span>01</span></a>
+        <a class="drawer-link" href="#sobre" data-drawer-link>Sobre <span>02</span></a>
+        <a class="drawer-link" href="#integrantes" data-drawer-link>Integrantes <span>03</span></a>
+        <a class="drawer-link" href="#midia" data-drawer-link>Mídia <span>04</span></a>
+        <a class="drawer-link" href="#contato" data-drawer-link>Contato <span>05</span></a>
+      </nav>
+
+      <div class="drawer-footer">
+        <a class="btn btn-primary" href="#contato" data-drawer-link>Contratar Show</a>
+        <p class="drawer-meta">Classic Rock &amp; Rock Nacional • @triade.rock</p>
+      </div>
+    </aside>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero" id="inicio">
+        <div class="hero-media" aria-hidden="true">
+          <picture>
+            <source media="(min-width: 768px)" srcset="./assets/img/main-desktop.jpg" />
+            <img
+              src="./assets/img/main-mobile.jpg"
+              alt="Banda Tríade ao vivo no palco"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+        </div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="container hero-content">
+          <div class="hero-eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Classic Rock &amp; Rock Nacional • Ao vivo desde 2019</span>
+          </div>
+
+          <h1 class="hero-title">TRÍADE<span>.</span></h1>
+
+          <div class="hero-bottom">
+            <div>
+              <p class="hero-lead">
+                Releituras intensas, medleys inesperados e improvisação ao vivo — três músicos
+                transformando clássicos em uma experiência única de palco.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#midia" data-open-videos>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5.14v14l11-7-11-7z" />
+                  </svg>
+                  <span>Assistir ao vivo</span>
+                </a>
+                <a class="btn btn-secondary" href="#contato">Contratar para evento</a>
+              </div>
+            </div>
+
+            <div class="hero-lineup" aria-label="Formação da banda">
+              <div><strong>Hemílio</strong> Voz &amp; Guitarra</div>
+              <div><strong>Marco Aurélio</strong> Baixo</div>
+              <div><strong>Lucas (Edy)</strong> Bateria &amp; Voz</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sobre -->
+      <section class="section" id="sobre">
+        <div class="container">
+          <div class="section-header reveal" data-reveal>
+            <span class="section-kicker">01 / A Banda</span>
+            <h2 class="section-title">Além das versões originais</h2>
+          </div>
+
+          <div class="about-grid">
+            <div class="reveal" data-reveal style="--reveal-delay: 50ms">
+              <p class="about-manifesto">
+                “Nosso som nasce do <em>entrosamento</em>, do improviso e de transformar cada clássico
+                em uma versão irrepetível no palco.”
+              </p>
+
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-year">2016</div>
+                  <div class="timeline-text">
+                    <h3>O início da química</h3>
+                    <p>Hemílio, Marco Aurélio e Lucas passam a tocar juntos, criando base para o jamming.</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-year">2019</div>
+                  <div class="timeline-text">
+                    <h3>Estreia oficial da Tríade</h3>
+                    <p>
+                      Debut no tradicional Rock in Rua e aclamação no 2º Encontro de Motociclistas e
+                      Triciclistas de Dores de Campos.
+                    </p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-year">Hoje</div>
+                  <div class="timeline-text">
+                    <h3>Repertório sem fronteiras</h3>
+                    <p>Classic Rock, Rock Nacional, medleys e releituras que desafiam expectativas.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <article class="about-story reveal" data-reveal style="--reveal-delay: 90ms">
+              <p>
+                A Tríade, uma banda de rock clássico, teve suas primeiras apresentações em 2019,
+                marcando sua estreia no prestigiado palco do tradicional evento Rock in Rua naquele
+                mesmo ano. Logo em seguida, a banda conquistou o público no 2º Encontro de
+                Motociclistas e Triciclistas de Dores de Campos, onde suas reinterpretações de
+                clássicos do gênero foram calorosamente recebidas.
+              </p>
+              <p>
+                O notável entrosamento dos músicos, que já compartilhavam experiências em outra banda
+                desde 2016, adicionou um elemento de improvisação e jamming às apresentações da
+                Tríade, definindo sua característica distintiva: a busca por ultrapassar os limites
+                da música, explorando novas dimensões além das versões originais que todos conhecemos.
+              </p>
+              <p>
+                Inicialmente se apresentando como um trio, a formação da Tríade sempre contou com
+                Hemílio nos vocais e guitarra, Marco Aurélio no baixo e Lucas na bateria. Com o tempo,
+                a banda expandiu seu repertório, mesclando influências do Classic Rock e do Rock
+                Nacional em suas reinterpretações. O ponto alto de seus shows reside nas versões de
+                músicas — sejam elas de gêneros afins ou não ao Rock 'n' Roll — que surpreendem o
+                público por meio de interpretações marcantes e medleys habilmente elaborados.
+              </p>
+
+              <div class="genre-tags" aria-label="Destaques do repertório">
+                <span class="tag">Classic Rock</span>
+                <span class="tag">Rock Nacional</span>
+                <span class="tag">Medleys Autorais</span>
+                <span class="tag">Improvisação ao Vivo</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Integrantes -->
+      <section class="section" id="integrantes">
+        <div class="container">
+          <div class="section-header reveal" data-reveal>
+            <span class="section-kicker">02 / Power Trio</span>
+            <h2 class="section-title">Quem faz o som</h2>
+          </div>
+
+          <div class="members-grid">
+            <!-- Hemílio -->
+            <article class="member-card reveal" data-reveal style="--reveal-delay: 0ms">
+              <img
+                class="member-photo"
+                src="./assets/img/hemilio.jpg"
+                alt="Hemílio tocando guitarra e cantando ao vivo pela Banda Tríade"
+                width="1079"
+                height="1920"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="member-scrim" aria-hidden="true"></div>
+              <div class="member-overlay">
+                <div>
+                  <p class="member-role">Voz e Guitarra</p>
+                  <h3 class="member-name">Hemílio</h3>
+                </div>
+                <div class="member-socials">
+                  <a
+                    class="icon-btn"
+                    href="https://www.instagram.com/hemilioaraujo/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram de Hemílio"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                  </a>
+                  <a
+                    class="icon-btn"
+                    href="https://www.facebook.com/hemilioaraujo/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook de Hemílio"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Marco Aurélio -->
+            <article class="member-card reveal" data-reveal style="--reveal-delay: 55ms">
+              <img
+                class="member-photo"
+                src="./assets/img/marco.jpg"
+                alt="Marco Aurélio tocando baixo ao vivo pela Banda Tríade"
+                width="719"
+                height="1280"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="member-scrim" aria-hidden="true"></div>
+              <div class="member-overlay">
+                <div>
+                  <p class="member-role">Baixo</p>
+                  <h3 class="member-name">Marco Aurélio</h3>
+                </div>
+                <div class="member-socials">
+                  <a
+                    class="icon-btn"
+                    href="https://www.instagram.com/marco.aurelio.resende/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram de Marco Aurélio"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                  </a>
+                  <a
+                    class="icon-btn"
+                    href="https://www.facebook.com/curelio/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook de Marco Aurélio"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Lucas -->
+            <article class="member-card reveal" data-reveal style="--reveal-delay: 100ms">
+              <img
+                class="member-photo"
+                src="./assets/img/lucas.jpg"
+                alt="Lucas (Edy) na bateria ao vivo pela Banda Tríade"
+                width="1079"
+                height="1920"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="member-scrim" aria-hidden="true"></div>
+              <div class="member-overlay">
+                <div>
+                  <p class="member-role">Bateria e Voz</p>
+                  <h3 class="member-name">Lucas (Edy)</h3>
+                </div>
+                <div class="member-socials">
+                  <a
+                    class="icon-btn"
+                    href="https://www.instagram.com/lucasedy27/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram de Lucas"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                  </a>
+                  <a
+                    class="icon-btn"
+                    href="https://www.facebook.com/lucas.pinheiro.963871/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook de Lucas"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mídia (YouTube Theater + Galeria de Fotos) -->
+      <section class="section media-section" id="midia">
+        <div class="container">
+          <div class="section-header section-header--split reveal" data-reveal>
+            <div>
+              <span class="section-kicker">03 / Mídia ao Vivo</span>
+              <h2 class="section-title">Palco em som e imagem</h2>
+            </div>
+
+            <div
+              class="media-tabs"
+              id="media-tabs"
+              role="tablist"
+              aria-label="Alternar entre vídeos e fotos"
+              data-active-tab="videos"
+            >
+              <span class="tab-indicator" aria-hidden="true"></span>
+              <button
+                type="button"
+                class="media-tab"
+                id="tab-videos"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-videos"
+                data-tab="videos"
+              >
+                <span>Vídeos</span>
+                <span class="tab-count">12</span>
+              </button>
+              <button
+                type="button"
+                class="media-tab"
+                id="tab-photos"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-photos"
+                data-tab="photos"
+              >
+                <span>Fotos</span>
+                <span class="tab-count">15</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Painel Vídeos (YouTube Theater + Setlist) -->
+          <div
+            class="media-panel"
+            id="panel-videos"
+            role="tabpanel"
+            aria-labelledby="tab-videos"
+          >
+            <div class="video-theater">
+              <div class="video-stage-card">
+                <div class="video-stage-frame" id="video-stage-frame">
+                  <button
+                    type="button"
+                    class="video-facade"
+                    id="video-facade-btn"
+                    aria-label="Reproduzir vídeo Caleidoscópio - Banda Tríade"
+                  >
+                    <img
+                      id="video-facade-img"
+                      src="https://i.ytimg.com/vi/O-vliLYLSmY/hqdefault.jpg"
+                      alt="Miniatura do vídeo Caleidoscópio — Banda Tríade ao vivo"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="play-pill">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M8 5.14v14l11-7-11-7z" />
+                      </svg>
+                      <span>Reproduzir no palco</span>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="video-stage-meta">
+                  <div>
+                    <p class="video-now-playing" id="video-stage-kicker">Selecionado no palco</p>
+                    <h3 class="video-stage-title" id="video-stage-title">Caleidoscópio</h3>
+                    <p class="video-stage-subtitle" id="video-stage-subtitle">
+                      Banda Tríade • Registro ao vivo
+                    </p>
+                  </div>
+                  <span class="video-counter" id="video-stage-counter">01 / 12</span>
+                </div>
+              </div>
+
+              <div class="video-playlist-wrap">
+                <div class="video-playlist-head">
+                  <span>Setlist em Vídeo</span>
+                  <span>12 faixas</span>
+                </div>
+                <div class="video-playlist" id="video-playlist" role="list">
+                  <!-- Populado por assets/js/media.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel Fotos (Editorial Bento Grid + Lightbox) -->
+          <div
+            class="media-panel"
+            id="panel-photos"
+            role="tabpanel"
+            aria-labelledby="tab-photos"
+            hidden
+          >
+            <div class="photos-grid" id="photos-grid">
+              <button type="button" class="photo-card photo-card--feature" data-photo-index="0" aria-label="Ampliar foto 01 de 15">
+                <img src="./assets/img/galery/triade (1).jpg" alt="Banda Tríade no palco sob luzes azuis com Marshall ao fundo" width="1920" height="1280" loading="lazy" decoding="async" />
+                <span class="photo-card-caption"><span>01 / 15</span><span>Ampliar ↗</span></span>
+              </button>
+              <button type="button" class="photo-card" data-photo-index="1" aria-label="Ampliar foto 02 de 15">
+                <img src="./assets/img/galery/triade (2).jpg" alt="Banda Tríade ao vivo — registro de show 02" width="1920" height="1280" loading="lazy" decoding="async" />
+                <span class="photo-card-caption"><span>02 / 15</span><span>Ampliar ↗</span></span>
+              </button>
+              <button type="button" class="photo-card" data-photo-index="2" aria-label="Ampliar foto 03 de 15">
+                <img src="./assets/img/galery/triade (3).jpg" alt="Banda Tríade ao vivo — registro de show 03" width="1736" height="1157" loading="lazy" decoding="async" />
+                <span class="photo-card-caption"><span>03 / 15</span><span>Ampliar ↗</span></span>
+              </button>
+              <button type="button" class="photo-card" data-photo-index="3" aria-label="Ampliar foto 04 de 15">
+                <img src="./assets/img/galery/triade (4).jpg" alt="Banda Tríade ao vivo — registro de show 04" width="1920" height="1280" loading="lazy" decoding="async" />
+                <span class="photo-card-caption"><span>04 / 15</span><span>Ampliar ↗</span></span>
+              </button>
+              <button type="button" class="photo-card" data-photo-index="4" aria-label="Ampliar foto 05 de 15">
+                <img src="./assets/img/galery/triade (5).jpg" alt="Trio reunido em ação durante apresentação ao vivo" width="1920" height="1280" loading="lazy" decoding="async" />
+                <span class="photo-card-caption"><span>05 / 15</span><span>Ampliar ↗</span></span>
+              </button>
+              <button type="button" class="photo-card photo-card--wide" data-photo-index="5" aria-label="Ampliar foto 06 de 15">
+                <img src="./assets/img/galery/triade (6).jpg" alt="Banda Tríade ao vivo — registro de show 06" width="1920" height="1280" loading="lazy" decoding="async" />
+                <span class="photo-card-caption"><span>06 / 15</span><span>Ampliar ↗</span></span>
+              </button>
+              <button type="button" class="photo-card" data-photo-index="6" aria-label="Ampliar foto 07 de 15">
+                <img src="./assets/img/galery/triade (7).jpg" alt="Banda Tríade ao vivo — registro de show 07" width="1920" height="1280" loading="lazy" decoding="async" />
+                <span class="photo-card-caption"><span>07 / 15</span><span>Ampliar ↗</span></span>
+              </button>
+              <button type="button" class="photo-card" data-photo-index="7" aria-label="Ampliar foto 08 de 15">
+                <img src="./assets/img/galery/triade (8).jpg" alt="Banda Tríade ao vivo — registro de show 08" width="1920" height="1280" loading="lazy" decoding="async" />
+                <span class="photo-card-caption"><span>08 / 15</span><span>Ampliar ↗</span></span>
+              </button>
+              <button type="button" class="photo-card" data-photo-index="8" aria-label="Ampliar foto 09 de 15">
+                <img src="./assets/img/galery/triade (9).jpg" alt="Banda Tríade ao vivo — registro de show 09" width="1920" height="1280" loading="lazy" decoding="async" />
+                <span class="photo-card-caption"><span>09 / 15</span><span>Ampliar ↗</span></span>
+              </button>
+              <button type="button" class="photo-card" data-photo-index="9" aria-label="Ampliar foto 10 de 15">
+                <img src="./assets/img/galery/triade (10).jpg" alt="Vista do palco para o público durante show ao ar livre" width="1920" height="1280" loading="lazy" decoding="async" />
+                <span class="photo-card-caption"><span>10 / 15</span><span>Ampliar ↗</span></span>
+              </button>
+              <button type="button" class="photo-card" data-photo-index="10" aria-label="Ampliar foto 11 de 15">
+                <img src="./assets/img/galery/triade (11).jpg" alt="Banda Tríade ao vivo — registro de show 11" width="1920" height="1280" loading="lazy" decoding="async" />
+                <span class="photo-card-caption"><span>11 / 15</span><span>Ampliar ↗</span></span>
+              </button>
+              <button type="button" class="photo-card" data-photo-index="11" aria-label="Ampliar foto 12 de 15">
+                <img src="./assets/img/galery/triade (12).jpg" alt="Banda Tríade ao vivo — registro de show 12" width="1920" height="1280" loading="lazy" decoding="async" />
+                <span class="photo-card-caption"><span>12 / 15</span><span>Ampliar ↗</span></span>
+              </button>
+              <button type="button" class="photo-card" data-photo-index="12" aria-label="Ampliar foto 13 de 15">
+                <img src="./assets/img/galery/triade (13).jpg" alt="Banda Tríade ao vivo — registro de show 13" width="1920" height="1280" loading="lazy" decoding="async" />
+                <span class="photo-card-caption"><span>13 / 15</span><span>Ampliar ↗</span></span>
+              </button>
+              <button type="button" class="photo-card" data-photo-index="13" aria-label="Ampliar foto 14 de 15">
+                <img src="./assets/img/galery/triade (14).jpg" alt="Banda Tríade ao vivo — registro de show 14" width="1920" height="1280" loading="lazy" decoding="async" />
+                <span class="photo-card-caption"><span>14 / 15</span><span>Ampliar ↗</span></span>
+              </button>
+              <button type="button" class="photo-card photo-card--wide" data-photo-index="14" aria-label="Ampliar foto 15 de 15">
+                <img src="./assets/img/galery/triade (15).jpg" alt="Banda Tríade ao vivo — registro de show 15" width="1920" height="1280" loading="lazy" decoding="async" />
+                <span class="photo-card-caption"><span>15 / 15</span><span>Ampliar ↗</span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contato & Contratação -->
+      <section class="section" id="contato">
+        <div class="container">
+          <div class="contact-box reveal" data-reveal>
+            <div>
+              <span class="section-kicker">04 / Booking &amp; Agenda</span>
+              <h2 class="section-title">Leve a Tríade para o seu palco</h2>
+              <p class="contact-lead">
+                Disponível para festivais, pubs, eventos corporativos e encontros de motociclistas.
+                Fale direto com a banda para consultar datas e orçamento.
+              </p>
+            </div>
+
+            <div class="contact-cards">
+              <a
+                class="contact-card"
+                href="https://wa.me/5532998064442?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20agenda%20para%20show%20da%20Banda%20Tr%C3%ADade."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="contact-card-main">
+                  <span class="contact-card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="contact-card-label">WhatsApp</span>
+                    <span class="contact-card-value">(32) 99806-4442</span>
+                  </span>
+                </div>
+                <span class="contact-card-actions">
+                  <span class="tag">Conversar ↗</span>
+                </span>
+              </a>
+
+              <div class="contact-card">
+                <a class="contact-card-main" href="mailto:hemilioaraujo@gmail.com">
+                  <span class="contact-card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <path d="m3 7 9 6 9-6" />
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="contact-card-label">E-mail</span>
+                    <span class="contact-card-value">hemilioaraujo@gmail.com</span>
+                  </span>
+                </a>
+                <div class="contact-card-actions">
+                  <button
+                    type="button"
+                    class="copy-pill"
+                    data-copy="hemilioaraujo@gmail.com"
+                    aria-label="Copiar endereço de e-mail"
+                  >
+                    Copiar
+                  </button>
+                </div>
+              </div>
+
+              <a
+                class="contact-card"
+                href="https://www.instagram.com/triade.rock/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="contact-card-main">
+                  <span class="contact-card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <rect x="3" y="3" width="18" height="18" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="contact-card-label">Instagram oficial</span>
+                    <span class="contact-card-value">@triade.rock</span>
+                  </span>
+                </div>
+                <span class="contact-card-actions">
+                  <span class="tag">Seguir ↗</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="current-year">2026</span> Banda Tríade — Classic Rock &amp; Rock Nacional</p>
+        <nav class="footer-links" aria-label="Links rápidos">
+          <a href="#inicio">Início</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#integrantes">Integrantes</a>
+          <a href="#midia">Mídia</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Lightbox Modal para Fotos -->
+    <div
+      class="lightbox"
+      id="photo-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Visualizador de fotos"
+      aria-hidden="true"
+    >
+      <div class="lightbox-bar">
+        <span class="lightbox-counter" id="lightbox-counter">01 / 15</span>
+        <button type="button" class="drawer-close" id="lightbox-close" aria-label="Fechar visualizador">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="lightbox-stage" id="lightbox-stage">
+        <figure class="lightbox-figure">
+          <img id="lightbox-img" src="" alt="" />
+        </figure>
+      </div>
+
+      <div class="lightbox-footer">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <div class="lightbox-controls">
+          <button type="button" class="icon-btn" id="lightbox-prev" aria-label="Foto anterior">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="lightbox-next" aria-label="Próxima foto">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
 
     <script src="script.js"></script>
+    <script src="assets/js/media.js"></script>
   </body>
 </html>
